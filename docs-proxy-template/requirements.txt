@@ -1,0 +1,5 @@
+--index-url https://repository.campus.example.edu/repository/pypi-yungu-group/simple/
+Flask==3.1.2
+requests==2.32.5
+beautifulsoup4==4.14.3
+gunicorn==23.0.0
