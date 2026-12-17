@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "QW Pages Tunnel",
+  "version": "1.0.0",
+  "description": "通过 QW Pages 隧道打开网页：资源、fetch、XHR 全部走隧道。",
+  "permissions": ["storage", "scripting", "tabs"],
+  "content_scripts": [
+    {
+      "matches": ["https://your-relay.example.com/s/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "QW Pages Tunnel"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

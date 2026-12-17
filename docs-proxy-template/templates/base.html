@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}云谷登录{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  {% if tracker %}<script defer src="{{ tracker }}"></script>{% endif %}
+  {% block scripts %}{% endblock %}
+</head>
+<body>{% block body %}{% endblock %}</body>
+</html>

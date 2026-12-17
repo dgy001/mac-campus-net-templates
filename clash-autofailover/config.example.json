@@ -1,0 +1,15 @@
+{
+  "backup_profile": "auto",
+  "preferred_node_patterns": ["SG", "JP", "HK", "TW"],
+  "max_backup_nodes": 4,
+  "vpn_service_name": "Campus VPN",
+  "poll_interval": 15,
+  "backup_health_interval": 60,
+  "mixed_port": 3131,
+  "relay_port": 3132,
+  "clash_mixed_port": 7897,
+  "node_bin": "",
+  "mihomo_bin": "/Applications/Clash Verge.app/Contents/MacOS/verge-mihomo",
+  "campus_dns": ["10.0.0.53", "10.0.0.54"],
+  "blocked_relay_ip_prefixes": ["27.222.20."]
+}

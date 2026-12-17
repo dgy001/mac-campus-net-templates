@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "platform": "https://ai.campus.example.edu/center/api",
+  "app_id": "fbf3666e-ffb5-439f-8f0f-ba96898331d5",
+  "build": {
+    "builder": "python",
+    "root": ".",
+    "port": 8080,
+    "health_path": "/api/health",
+    "start_command": [
+      "gunicorn",
+      "--bind",
+      "0.0.0.0:8080",
+      "--workers",
+      "2",
+      "--threads",
+      "3",
+      "--timeout",
+      "35",
+      "app:app"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "ssid": [
+    "campus-wifi",
+    "campus-wifi-5g"
+  ],
+  "match_mode": "auto",
+  "campus_networks": [
+    [
+      "10.10.0.0",
+      "255.255.224.0"
+    ],
+    [
+      "10.20.0.0",
+      "255.255.240.0"
+    ],
+    [
+      "10.30.0.0",
+      "255.255.240.0"
+    ]
+  ],
+  "probe_urls": [
+    "https://www.bilibili.com/",
+    "https://www.baidu.com/",
+    "https://chat.deepseek.com/"
+  ],
+  "probe_timeout": 5,
+  "probe_min_ok": 2,
+  "interval": 15,
+  "leave_after": 2,
+  "tunnel": {
+    "listen": "127.0.0.1:3128",
+    "relay": "https://<your-relay>.relay.example.com",
+    "bypass_file": "bypass.list",
+    "bypass_fallback": "",
+    "node": "",
+    "selftest_url": "https://www.bilibili.com/",
+    "selftest_urls": [
+      "https://www.bilibili.com/",
+      "https://www.baidu.com/"
+    ],
+    "stop_when_idle": false
+  },
+  "pac": {
+    "listen": "127.0.0.1:8893",
+    "path": "/tunnel.pac"
+  },
+  "restore_campus_pac": false,
+  "campus_pac_urls": [
+    "https://pep.campus.example.edu/proxy/student.pac",
+    "http://pep.campus.example.edu/proxy/student.pac",
+    "http://127.0.0.1:8892/student-split.pac"
+  ],
+  "overwrite_other_pac": true
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "name": "my-primary-relay",
+    "url": "https://your-relay.example.com",
+    "key": "replace-with-your-TUNNEL_KEY"
+  }
+]

@@ -1,0 +1,12 @@
+config.json
+relays.json
+logs/
+runtime-*
+*.sock
+state.json
+state.json.tmp
+mode
+__pycache__/
+*.pyc
+.DS_Store
+launch.log

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    width: 380px;
+    margin: 0;
+    padding: 14px;
+    font: 13px/1.5 system-ui, -apple-system, "PingFang SC", sans-serif;
+  }
+  h1 { font-size: 14px; margin: 0 0 10px; }
+  label { display: block; margin: 8px 0 3px; font-size: 12px; opacity: .75; }
+  input {
+    width: 100%; box-sizing: border-box; padding: 6px 8px;
+    border: 1px solid rgba(128,128,128,.4); border-radius: 6px;
+    font: inherit; background: transparent; color: inherit;
+  }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  button {
+    margin-top: 12px; width: 100%; padding: 8px;
+    border: 0; border-radius: 6px; cursor: pointer;
+    background: #2b6; color: #fff; font: inherit; font-weight: 600;
+  }
+  button.secondary { background: transparent; color: inherit; border: 1px solid rgba(128,128,128,.5); font-weight: 400; margin-top: 6px; }
+  #status { margin-top: 10px; font-size: 12px; min-height: 16px; opacity: .8; word-break: break-all; }
+  code { font-size: 11px; opacity: .7; }
+</style>
+</head>
+<body>
+<h1>QW Pages 隧道</h1>
+
+<label>目标网址</label>
+<input id="url" type="text" placeholder="https://example.com/">
+
+<label>中继地址</label>
+<input id="base" type="text" placeholder="https://your-relay.example.com">
+
+<div class="row">
+  <div>
+    <label>agent 名称</label>
+    <input id="name" type="text" placeholder="mysvc">
+  </div>
+  <div>
+    <label>secret</label>
+    <input id="secret" type="text" placeholder="agent 启动时打印">
+  </div>
+</div>
+
+<button id="open">在隧道中打开</button>
+<button id="here" class="secondary">用当前页面</button>
+
+<div id="status"></div>
+<script src="popup.js"></script>
+</body>
+</html>

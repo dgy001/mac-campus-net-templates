@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}个人文档代理{% endblock %}
+{% block scripts %}<script defer src="/static/app.js"></script>{% endblock %}
+{% block body %}
+<header class="top"><div><span class="mark" aria-hidden="true">↔</span>个人文档代理</div><span class="account"><i></i>{{ name }}</span></header>
+<main class="workspace">
+  <section class="entry" aria-labelledby="entry-title">
+    <h1 id="entry-title">读取文档<span>。</span></h1>
+    <form id="open">
+      <label for="address">目标 HTTPS 地址</label>
+      <div class="input-line"><input id="address" type="url" required autocomplete="off" spellcheck="false" placeholder="https://docs.python.org/zh-cn/3/"><button class="action" type="submit">读取 <span aria-hidden="true">↗</span></button></div>
+    </form>
+    <div class="sources"><span>从示例开始</span><button type="button" data-example="{{ examples[0] }}">Python 3 教程 ↗</button><button type="button" data-example="{{ examples[1] }}">MDN · HTTP ↗</button></div>
+    <p class="note">支持 Python 3 和 MDN 的中文文档。代理服务器会读取正文，应用不保存浏览记录。</p>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="result" hidden>
+    <div class="tools"><span id="source"></span><button id="download" type="button">下载 HTML 源文件 ↓</button></div>
+    <article id="reader" tabindex="-1" aria-label="文档正文"></article>
+  </section>
+</main>
+{% endblock %}

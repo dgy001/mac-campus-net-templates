@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="login">
+  <h1>云谷统一登录</h1>
+  <p role="alert">{{ message }}</p>
+  <a class="action" href="/api/auth/login">重新登录</a>
+</main>
+{% endblock %}

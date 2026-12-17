@@ -1,0 +1,95 @@
+# 校园网自己就能访问的域名 —— 不进隧道，由本机直接出网
+#
+# 两处消费这份清单：
+#   1) client.js proxy --bypass-file bypass.list   （代理层兜底：命中就本机直连）
+#   2) qwt_global.py 生成的 PAC                     （系统层分流：命中就 DIRECT）
+#
+# 语法：一行一个后缀，大小写不敏感；`*.x.com` 与 `x.com` 等价（都匹配自身和所有子域）。
+# `#` 之后是注释。私网 / localhost / 单标签内网名不用写，代码里已默认直连。
+
+# ---- 云谷校园服务（公网域名 + 内网域名）----
+campus.example.edu
+*.campus.example.edu
+campus-internal.example.edu
+*.campus-internal.example.edu
+docs.example.edu
+
+# ---- 钉钉（认证 / API / IM / 静态资源）----
+dingtalk.com
+*.dingtalk.com
+dingtalkapps.com
+*.dingtalkapps.com
+
+# ---- 阿里云 / OSS / dashscope / CDN（校园网白名单内的阿里系）----
+aliyuncs.com
+*.aliyuncs.com
+aliyun.com
+*.aliyun.com
+alicloudapi.com
+*.alicloudapi.com
+alibabadns.com
+*.alibabadns.com
+kunlunaq.com
+*.kunlunaq.com
+alicdn.com
+*.alicdn.com
+
+# ---- QwenWork 平台（中继本身也在这里，必须直连才能到 relay）----
+relay.example.cn
+*.relay.example.cn
+relay.example.net
+*.relay.example.net
+relay.example.com
+*.relay.example.com
+
+# ---- 校园内网服务（10.0.5.x，直连即可）----
+pep.campus.example.edu
+connect.campus.example.edu
+thub.campus.example.edu
+pan.campus.example.edu
+wg.campus.example.edu
+projects.campus.example.edu
+
+# ---- FC 出口注定到不了的站：直连快速失败，别让它白占隧道并发 ----
+# 中继出口在阿里云上海（GFW 内侧），google / meta / x 这类必然 503；
+# Chrome 后台会不停重试（optimizationguide-pa.googleapis.com 等实测刷屏），
+# 每次重试都要占一个隧道会话，把 DeepSeek 这类真正要走的请求挤掉。
+google.com
+*.google.com
+gstatic.com
+*.gstatic.com
+googleapis.com
+*.googleapis.com
+gvt1.com
+*.gvt1.com
+withgoogle.com
+*.withgoogle.com
+doubleclick.net
+*.doubleclick.net
+googlesyndication.com
+*.googlesyndication.com
+google-analytics.com
+*.google-analytics.com
+gmail.com
+*.gmail.com
+youtube.com
+*.youtube.com
+googlevideo.com
+*.googlevideo.com
+ytimg.com
+*.ytimg.com
+facebook.com
+*.facebook.com
+fbcdn.net
+*.fbcdn.net
+instagram.com
+*.instagram.com
+twitter.com
+*.twitter.com
+x.com
+*.x.com
+t.me
+telegram.org
+*.telegram.org
+wikipedia.org
+*.wikipedia.org
