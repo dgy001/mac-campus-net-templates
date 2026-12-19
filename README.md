@@ -1,12 +1,14 @@
-# 🌐 macOS Fail-Open Campus Network Templates
+# macOS networking templates · 配置样例
 
-> **Fail-open macOS networking templates: automatic Clash Verge proxy failover, LaunchAgent helpers, zero-root PAC switching, and a Swift menubar client.**
->
-> *面向受限网络环境的 macOS 无 root 断网自愈与零污染网络工具模板集（已完全脱敏，仅含通用代码与示例配置）。*
+A collection of macOS networking prototypes. Each directory has a separate purpose and setup. Reading the source requires no installation or system changes.
 
----
+## Before running anything
 
-### 🧩 Included Templates
+Inspect any shell scripts, LaunchAgent definitions and settings first. Keep a copy of the original network configuration. Only test in an environment you administer and where the changes are permitted. These tools can change connectivity.
+
+这些目录包含独立的配置模板。先确认脚本会修改哪些网络设置和启动项，保留原配置，并将个人地址、令牌、证书和运行日志留在本机。
+
+## Directory guide
 
 | Directory | Stack | Purpose |
 | :--- | :--- | :--- |
@@ -14,9 +16,3 @@
 | [`tunnel-failopen-template/`](./tunnel-failopen-template) | **Node.js + Python + Chrome Ext** | User-space `networksetup` / `launchctl` PAC switcher with strict **fail-open** behavior (restores direct connection whenever tunnel is unhealthy) |
 | [`swift-menubar-client/`](./swift-menubar-client) | **Swift + Shell** | Lightweight macOS menubar wrapper and build scripts |
 | [`docs-proxy-template/`](./docs-proxy-template) | **Python / Gunicorn** | Strict allowlist documentation reader proxy (Python 3 & MDN docs only, domain-checked on every redirect) |
-
----
-
-### 🔒 Sanitization Note
-
-All real relay URLs, private keys, personal domains, Wi-Fi SSIDs, and internal IPs have been replaced with generic placeholders (`your-relay.example.com`, `example.edu`, `campus-wifi`). Supply your own endpoints and secrets via environment variables or local `.json` config files before running.
